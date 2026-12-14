@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc">
+<title id="title">AI Study Assistant architecture</title>
+<desc id="desc">A two lane diagram showing document upload and question answering through React, FastAPI, authentication, retrieval, Ollama, and citations.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker><style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#e2e8f0}.title{font-size:40px;font-weight:700}.sub{font-size:19px;fill:#94a3b8}.section{font-size:25px;font-weight:700}.head{font-size:22px;font-weight:700}.body{font-size:17px;fill:#cbd5e1}.small{font-size:15px;fill:#94a3b8}.box{fill:#152238;stroke:#334155;stroke-width:2}.purple{fill:#252057;stroke:#7062e9}.green{fill:#123b39;stroke:#279e91}.amber{fill:#42321b;stroke:#d6a146}.line{fill:none;stroke:#64748b;stroke-width:3;marker-end:url(#arrow)}
+</style></defs>
+<rect width="1600" height="1080" fill="#080f20"/>
+<text x="70" y="75" class="title">Local AI Study Assistant</text>
+<text x="70" y="110" class="sub">One account, two main paths: index study notes, then ask questions grounded in those notes.</text>
+
+<rect x="70" y="150" width="310" height="150" rx="20" class="purple"/>
+<text x="95" y="193" class="head">1  Browser / React</text>
+<text x="95" y="226" class="body">Login, chat, summaries,</text>
+<text x="95" y="251" class="body">MCQs and flashcards</text>
+<text x="95" y="279" class="small">Chat history: browser local storage</text>
+
+<rect x="530" y="150" width="370" height="150" rx="20" class="purple"/>
+<text x="555" y="193" class="head">2  FastAPI backend</text>
+<text x="555" y="226" class="body">/api/auth   /api/upload</text>
+<text x="555" y="252" class="body">/api/documents   /api/chat</text>
+<text x="555" y="278" class="body">/api/study</text>
+
+<rect x="1050" y="150" width="470" height="150" rx="20" class="box"/>
+<text x="1075" y="193" class="head">3  SQLite account database</text>
+<text x="1075" y="226" class="body">Users, password hashes, sessions</text>
+<text x="1075" y="252" class="body">and hashed recovery codes</text>
+<text x="1075" y="279" class="small">One account ID selects its own files and index</text>
+
+<path d="M380 225H530" class="line"/><text x="413" y="211" class="small">HTTPS / API</text>
+<path d="M900 225H1050" class="line"/><text x="934" y="211" class="small">verify user</text>
+
+<rect x="65" y="350" width="1470" height="295" rx="24" fill="#0d1b2d" stroke="#1f6d68" stroke-width="2"/>
+<text x="95" y="392" class="section" fill="#5eead4">A  Upload and index notes</text>
+<rect x="100" y="440" width="250" height="135" rx="16" class="green"/>
+<text x="125" y="480" class="head">PDF / PPTX</text><text x="125" y="512" class="body">User uploads notes</text><text x="125" y="542" class="small">Stored per account</text>
+<rect x="460" y="440" width="290" height="135" rx="16" class="green"/>
+<text x="485" y="480" class="head">Extract and split</text><text x="485" y="512" class="body">Read pages / slides</text><text x="485" y="539" class="body">Create overlapping chunks</text>
+<rect x="865" y="440" width="290" height="135" rx="16" class="green"/>
+<text x="890" y="480" class="head">Build search data</text><text x="890" y="512" class="body">MiniLM embeddings + BM25</text><text x="890" y="539" class="body">keyword index</text>
+<rect x="1250" y="440" width="250" height="135" rx="16" class="green"/>
+<text x="1275" y="480" class="head">Persist per user</text><text x="1275" y="512" class="body">FAISS vectors</text><text x="1275" y="539" class="body">Chunks + uploads</text>
+<path d="M350 507H460M750 507H865M1155 507H1250" class="line"/>
+
+<rect x="65" y="690" width="1470" height="315" rx="24" fill="#0d1b2d" stroke="#936a28" stroke-width="2"/>
+<text x="95" y="732" class="section" fill="#fbbf24">B  Ask a question or generate study material</text>
+<rect x="100" y="780" width="245" height="150" rx="16" class="amber"/>
+<text x="125" y="821" class="head">Question</text><text x="125" y="853" class="body">Chat or study request</text><text x="125" y="880" class="body">from signed-in user</text>
+<rect x="425" y="780" width="300" height="150" rx="16" class="amber"/>
+<text x="450" y="821" class="head">Retrieve evidence</text><text x="450" y="853" class="body">FAISS + BM25 search</text><text x="450" y="880" class="body">Cross-encoder reranking</text><text x="450" y="907" class="small">Only this user's indexed notes</text>
+<rect x="805" y="780" width="300" height="150" rx="16" class="amber"/>
+<text x="830" y="821" class="head">Ollama: Qwen2.5 3B</text><text x="830" y="853" class="body">Answer from retrieved</text><text x="830" y="880" class="body">page / slide context</text><text x="830" y="907" class="small">Runs on the server</text>
+<rect x="1185" y="780" width="315" height="150" rx="16" class="amber"/>
+<text x="1210" y="821" class="head">Verify and display</text><text x="1210" y="853" class="body">Check source citations</text><text x="1210" y="880" class="body">Stream answer to React</text><text x="1210" y="907" class="small">Source pages are clickable</text>
+<path d="M345 855H425M725 855H805M1105 855H1185" class="line"/>
+<path d="M1375 575V690" class="line"/><text x="1390" y="666" class="small">indexed notes</text>
+<text x="70" y="1050" class="small">Deployment: Nginx serves React and proxies /api to FastAPI. SQLite, uploads and FAISS indexes live in persistent storage.</text>
+</svg>

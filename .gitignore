@@ -1,0 +1,14 @@
+backend/data/users.sqlite3
+backend/data/users.sqlite3-*
+backend/data/users/
+backend/data/uploads/
+backend/data/vector_index/
+backend/venv/
+frontend/node_modules/
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example

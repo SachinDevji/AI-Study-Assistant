@@ -1,0 +1,8 @@
+ollama pull qwen2.5:3b
+ollama serve
+
+cd C:\Users\sachi\AI_Study_Assistant\backend
+.\venv\Scripts\uvicorn.exe main:app --reload --port 8000
+
+cd C:\Users\sachi\AI_Study_Assistant\frontend
+npm run dev

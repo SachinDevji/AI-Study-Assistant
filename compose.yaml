@@ -1,0 +1,35 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      STUDY_DATA_DIR: /app/data
+      OLLAMA_URL: http://ollama:11434/api/chat
+      OLLAMA_MODEL: qwen2.5:3b
+      ALLOWED_ORIGINS: ${PUBLIC_ORIGIN:-http://localhost:8080}
+      MAX_UPLOAD_MB: 25
+      HF_HOME: /models
+    volumes:
+      - study_data:/app/data
+      - model_cache:/models
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  study_data:
+  model_cache:
+  ollama_data:
